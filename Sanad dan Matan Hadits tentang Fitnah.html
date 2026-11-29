@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sanad dan Matan Hadits tentang Fitnah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b1d3a;
+    --bg2: #13305e;
+    --card: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.14);
+    --text: #f2f5fb;
+    --muted: #b9c6dd;
+    --lime: #d4e83a;
+    --aqua: #7ee6e0;
+    --gold: #f5d27a;
+    --coral: #f08a78;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: "Lato", system-ui, sans-serif; }
+  body { overflow-x: hidden; }
+  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--lime); z-index: 50; }
+
+  section { min-height: 100vh; padding: 96px 8vw; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .eyebrow { color: var(--lime); font-weight: 700; letter-spacing: .15em; text-transform: uppercase; font-size: .85rem; margin-bottom: 14px; }
+  .title { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.15; margin-bottom: 32px; max-width: 900px; }
+  .word { display: inline-block; opacity: 0; transform: translateY(30px); margin-right: .25em; }
+  p.lead { font-size: 1.15rem; color: var(--muted); max-width: 760px; line-height: 1.7; }
+
+  .hero { background: radial-gradient(circle at 80% 20%, #1f4a8a 0%, var(--bg) 60%); }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.1; max-width: 950px; }
+  .hero .meta { margin-top: 36px; color: var(--muted); line-height: 1.8; }
+  .hero .meta strong { color: var(--text); }
+  .scroll-hint { position: absolute; bottom: 32px; left: 8vw; color: var(--muted); font-size: .9rem; }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; backdrop-filter: blur(6px); transition: box-shadow .3s;
+  }
+  .card h3 { font-size: 1.35rem; margin-bottom: 12px; color: var(--lime); }
+  .card ul { padding-left: 18px; color: var(--muted); line-height: 1.75; }
+  .card p { color: var(--muted); line-height: 1.7; }
+  .card .tag { color: var(--aqua); font-weight: 700; font-size: .9rem; margin-bottom: 8px; display: block; }
+
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .num { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--lime); color: #0b1d3a; font-weight: 700; display: grid; place-items: center; font-size: 1.2rem; }
+
+  .arab { font-size: 1.8rem; line-height: 2.2; direction: rtl; text-align: right; color: var(--aqua); font-family: "Amiri", "Traditional Arabic", serif; }
+  .hadith-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+  .hadith-box .sub { color: var(--muted); line-height: 1.8; margin-top: 16px; }
+  .hadith-box .matan { margin-top: 18px; font-size: 1.1rem; line-height: 1.75; }
+  .hadith-box .src { color: var(--lime); font-weight: 700; margin-top: 16px; display: block; }
+
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .node { background: var(--card); border: 1px solid var(--line); padding: 14px 22px; border-radius: 12px; font-weight: 700; min-width: 240px; text-align: center; }
+  .node.hl { background: var(--aqua); color: #0b1d3a; border-color: transparent; }
+  .node.lime { background: var(--lime); color: #0b1d3a; border-color: transparent; }
+  .arrow { color: var(--muted); font-size: 1.2rem; }
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 820px; }
+  .lane { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+  .status { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .status .card h3 { font-size: 1.8rem; }
+
+  .case-quote { font-size: 1.2rem; line-height: 1.7; color: var(--text); border-left: 4px solid var(--coral); padding-left: 20px; margin-bottom: 28px; }
+
+  .takeaway li { list-style: none; }
+  .takeaway ol { display: flex; flex-direction: column; gap: 22px; }
+
+  .end { text-align: center; align-items: center; }
+  .end .save { margin-top: 28px; background: var(--lime); color: #0b1d3a; border-radius: 999px; padding: 14px 32px; font-weight: 700; font-size: 1rem; }
+  .end .save-box { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; padding: 20px 28px; max-width: 760px; color: var(--muted); line-height: 1.7; }
+
+  .card, .node, .save { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .card:hover { box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+
+  .tree { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .tree .link { width: 2px; height: 24px; background: var(--aqua); }
+  .branches { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 820px; padding: 24px 0; }
+  .branches::before, .branches::after { content: ""; position: absolute; left: 25%; right: 25%; height: 2px; background: var(--aqua); }
+  .branches::before { top: 0; }
+  .branches::after { bottom: 0; }
+  .branch { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .branch::before, .branch::after { content: ""; position: absolute; left: 50%; width: 2px; height: 24px; background: var(--aqua); }
+  .branch::before { top: -24px; }
+  .branch::after { bottom: -24px; }
+  .tree .node { min-width: 240px; }
+  .branch .node { min-width: 0; width: 100%; text-align: center; }
+  .pill { font: inherit; color: var(--text); text-align: center; cursor: pointer; width: 100%; appearance: none; }
+  .pill h3 { margin: 0; font-size: 1.4rem; }
+  .pill.active { outline: 2px solid var(--lime); outline-offset: 3px; }
+  #act-info h3 { color: var(--lime); }
+  #act-text { color: var(--muted); line-height: 1.75; margin-top: 10px; }
+  .act-list { display: flex; flex-direction: column; gap: 16px; }
+  .act-item .pill { display: block; }
+  .act-panel { margin-top: 8px; padding: 18px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .act-panel p { color: var(--muted); line-height: 1.75; }
+  @media (max-width: 720px) {
+    .branch .node { font-size: .8rem; padding: 10px; }
+    section { padding: 80px 6vw; }
+    .lanes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="eyebrow">Studi Al-Qur'an dan Hadits</div>
+  <h1 class="title" data-split>Sanad dan Matan Hadits tentang Fitnah</h1>
+  <p class="lead">Studi atas HR. Al-Bukhari no. 7081, latar belakang kodifikasi hadits, dan penerapan tabayyun di media sosial.</p>
+  <div class="meta">
+    <strong>Dosen Pengampu:</strong> Ahmad Tsarwat, Lc.<br />
+    <strong>Kelompok:</strong> Nabiel Alsyabillah Zahran (701260331), Riska Angriani (701260338), Dino Aminata (701260344), Rassya Alma'arif (701260347), Ading Fadhlur Rohman (701260316)<br />
+    Sistem Informasi, Fakultas Sains dan Teknologi · UIN Sultan Thaha Saifuddin Jambi · 2026
+  </div>
+  <div class="scroll-hint">Scroll untuk melanjutkan ↓</div>
+</section>
+
+<!-- 2. LATAR BELAKANG -->
+<section>
+  <div class="eyebrow">01</div>
+  <h2 class="title" data-split>Latar Belakang</h2>
+  <div class="grid">
+    <div class="card" data-card>
+      <div class="num" style="margin-bottom:16px">1</div>
+      <h3>Hadits adalah sumber hukum kedua</h3>
+      <p>Ulama menyaring hadits lewat penelitian sanad (rangkaian perawi) dan matan (isi teks).</p>
+    </div>
+    <div class="card" data-card>
+      <div class="num" style="margin-bottom:16px">2</div>
+      <h3>Tanpa penelitian, agama rawan dipalsukan</h3>
+      <p>Siapa pun bisa menyandarkan ucapannya kepada Nabi صلى الله عليه وسلم.</p>
+    </div>
+    <div class="card" data-card>
+      <div class="num" style="margin-bottom:16px">3</div>
+      <h3>HR. Al-Bukhari no. 7081 sangat relevan</h3>
+      <p>Di era media sosial, fitnah berupa kabar bohong, ujaran kebencian, dan provokasi menyebar lebih cepat dari zaman mana pun.</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:32px;font-style:italic">Fokus kajian: sanad, status, kodifikasi, pembatasan penulisan, dan tabayyun di media sosial.</p>
+</section>
+
+<!-- 3. TEKS HADITS -->
+<section>
+  <div class="eyebrow">02</div>
+  <h2 class="title" data-split>Teks dan Makna Hadits</h2>
+  <div class="hadith-box" data-card>
+    <div class="arab sanad-arab">حَدَّثَنَا مُحَمَّدُ بْنُ عُبَيْدِ اللَّهِ، حَدَّثَنَا إِبْرَاهِيمُ بْنُ سَعْدٍ، عَنْ أَبِيهِ، عَنْ أَبِي سَلَمَةَ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِي هُرَيْرَةَ. قَالَ إِبْرَاهِيمُ: وَحَدَّثَنِي صَالِحُ بْنُ كَيْسَانَ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيِّبِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ: قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم:</div>
+    <div class="arab">سَتَكُونُ فِتَنٌ، الْقَاعِدُ فِيهَا خَيْرٌ مِنَ الْقَائِمِ، وَالْقَائِمُ فِيهَا خَيْرٌ مِنَ الْمَاشِي، وَالْمَاشِي فِيهَا خَيْرٌ مِنَ السَّاعِي، مَنْ تَشَرَّفَ لَهَا تَسْتَشْرِفْهُ، فَمَنْ وَجَدَ مَلْجَأً أَوْ مَعَاذًا فَلْيَعُذْ بِهِ</div>
+    <p class="sub"><strong>Terjemah sanad:</strong> Telah menceritakan kepada kami Muhammad bin Ubaidillah, dari Ibrahim bin Sa'd, dari ayahnya, dari Abu Salamah bin Abdurrahman, dari Abu Hurairah. Ibrahim berkata: dan telah menceritakan kepadaku Shalih bin Kaisan, dari Ibnu Syihab, dari Sa'id bin Al-Musayyab, dari Abu Hurairah, ia berkata: Rasulullah shallallahu 'alaihi wa sallam bersabda:</p>
+    <p class="matan"><strong>Terjemah matan:</strong> "Akan terjadi fitnah-fitnah, di mana orang yang duduk di dalamnya lebih baik daripada yang berdiri, yang berdiri lebih baik daripada yang berjalan, dan yang berjalan lebih baik daripada yang berlari. Siapa yang menampakkan diri kepadanya, fitnah itu akan menyeretnya. Maka siapa yang mendapati tempat berlindung atau tempat bernaung darinya, hendaklah ia berlindung di sana."</p>
+    <span class="src">HR. Al-Bukhari no. 7081</span>
+  </div>
+  <div class="act-list" id="hadith-acts" style="margin-top:24px">
+    <div class="act-item">
+      <button class="card pill" data-act="duduk" aria-expanded="false"><h3 style="color:var(--aqua)">Duduk</h3></button>
+      <div class="act-panel" hidden><p>Orang yang duduk berada paling jauh dari pusat fitnah, sehingga paling sedikit terseret arus. Di media sosial, ini seperti menahan diri: tidak langsung ikut membagikan atau berkomentar, dan memeriksa kabar dulu. Ini analogi, bukan maksud langsung hadits.</p></div>
+    </div>
+    <div class="act-item">
+      <button class="card pill" data-act="berdiri" aria-expanded="false"><h3 style="color:var(--lime)">Berdiri</h3></button>
+      <div class="act-panel" hidden><p>Orang yang berdiri sudah lebih dekat dengan fitnah. Ia mulai terlihat dan bisa tertarik untuk ikut, sehingga lebih berisiko dibanding yang duduk.</p></div>
+    </div>
+    <div class="act-item">
+      <button class="card pill" data-act="berjalan" aria-expanded="false"><h3 style="color:var(--gold)">Berjalan</h3></button>
+      <div class="act-panel" hidden><p>Orang yang berjalan sudah bergerak masuk ke dalam fitnah. Keterlibatannya lebih besar dan ia lebih mudah terbawa arus. Di media sosial, ini seperti ikut menyebarkan atau berdebat di kolom komentar.</p></div>
+    </div>
+    <div class="act-item">
+      <button class="card pill" data-act="berlari" aria-expanded="false"><h3 style="color:var(--coral)">Berlari</h3></button>
+      <div class="act-panel" hidden><p>Orang yang berlari paling terlibat dan paling cepat terseret. Hadits ini menempatkannya di posisi paling rendah. Di media sosial, ini seperti buru-buru membagikan kabar tanpa memeriksa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OBJEK PENELITIAN -->
+<section>
+  <div class="eyebrow">03</div>
+  <h2 class="title" data-split>Objek Penelitian Hadits</h2>
+  <div class="grid">
+    <div class="card" data-card>
+      <h3>Kritik sanad</h3>
+      <ul>
+        <li>Ketersambungan sanad (ittishal)</li>
+        <li>Keadilan perawi ('adalah)</li>
+        <li>Hafalan dan ketelitian (dhabth)</li>
+        <li>Bebas dari syadz dan 'illat</li>
+      </ul>
+    </div>
+    <div class="card" data-card>
+      <h3 style="color:var(--aqua)">Kritik matan</h3>
+      <ul>
+        <li>Sesuai dengan Al-Qur'an</li>
+        <li>Sesuai hadits yang lebih kuat</li>
+        <li>Sesuai akal sehat dan fakta sejarah</li>
+        <li>Tidak janggal secara bahasa</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead" style="margin:36px 0 16px;color:var(--lime);font-weight:700">Objek penelitian pada HR. 7081</p>
+  <div class="grid">
+    <div class="card" data-card><p>Dua jalur sanad menuju Abu Hurairah</p></div>
+    <div class="card" data-card><p>Lafaz penerimaan dan tahwil</p></div>
+    <div class="card" data-card><p>Matan nubuwwat yang berjenjang</p></div>
+    <div class="card" data-card><p>Kata kunci: fitnah, tasyarraf, ma'adz</p></div>
+  </div>
+</section>
+
+<!-- 5. JALUR SANAD -->
+<section>
+  <div class="eyebrow">04</div>
+  <h2 class="title" data-split>Jalur Sanad</h2>
+  <div class="tree">
+    <div class="node" data-card>Al-Bukhari</div>
+    <div class="link"></div>
+    <div class="node" data-card>Muhammad bin Ubaidillah</div>
+    <div class="link"></div>
+    <div class="node" data-card>Ibrahim bin Sa'd</div>
+    <div class="link"></div>
+    <div class="branches">
+      <div class="branch">
+        <div class="node" style="background:var(--coral);color:#0b1d3a;border-color:transparent" data-card>Jalur 1</div>
+        <div class="link"></div>
+        <div class="node" data-card>Sa'd bin Ibrahim</div>
+        <div class="link"></div>
+        <div class="node" data-card>Abu Salamah bin Abdurrahman</div>
+      </div>
+      <div class="branch">
+        <div class="node hl" data-card>Jalur 2</div>
+        <div class="link"></div>
+        <div class="node" data-card>Shalih bin Kaisan</div>
+        <div class="link"></div>
+        <div class="node" data-card>Ibnu Syihab Az-Zuhri</div>
+        <div class="link"></div>
+        <div class="node" data-card>Sa'id bin Al-Musayyab</div>
+      </div>
+    </div>
+    <div class="link"></div>
+    <div class="node hl" data-card>Abu Hurairah</div>
+    <div class="link"></div>
+    <div class="node lime" data-card>Rasulullah صلى الله عليه وسلم</div>
+  </div>
+  <p class="lead" style="margin-top:20px;font-size:.95rem">Panah: murid → guru</p>
+</section>
+
+<!-- 6. MEMAHAMI FITNAH -->
+<section>
+  <div class="eyebrow">05</div>
+  <h2 class="title" data-split>Memahami Fitnah di Era Digital</h2>
+  <div class="card" data-card style="margin-bottom:20px">
+    <h3>Pengertian</h3>
+    <p>Fitnah adalah tuduhan atau kabar bohong tanpa bukti yang disebarkan untuk merusak nama baik seseorang. Dalam bahasa Arab, fitnah juga berarti ujian dan kekacauan, makna yang dipakai dalam HR. Al-Bukhari no. 7081.</p>
+  </div>
+  <div class="grid">
+    <div class="card" data-card>
+      <h3 style="color:var(--aqua)">Contoh</h3>
+      <ul><li>Hoaks dan tuduhan palsu di grup WhatsApp</li><li>Tangkapan layar yang diedit</li><li>Video atau suara deepfake</li><li>Ujaran kebencian dan provokasi</li></ul>
+    </div>
+    <div class="card" data-card>
+      <h3 style="color:var(--gold)">Penyebab</h3>
+      <ul><li>Iri, dengki, dan dendam</li><li>Kepentingan politik atau ekonomi</li><li>Literasi digital rendah</li><li>Terbiasa membagikan tanpa memeriksa</li></ul>
+    </div>
+    <div class="card" data-card>
+      <h3 style="color:var(--coral)">Dampak</h3>
+      <ul><li>Nama baik rusak, korban tertekan secara mental</li><li>Perpecahan dan konflik di masyarakat</li><li>Hilangnya kepercayaan terhadap informasi</li><li>Pelaku dapat dijerat hukum (UU ITE)</li></ul>
+    </div>
+    <div class="card" data-card>
+      <h3>Cara Menyikapi</h3>
+      <ul><li>Tabayyun: periksa kebenaran kabar (QS. Al-Hujurat: 6)</li><li>Cek sumber pertama dan buktinya</li><li>Tahan diri sebelum membagikan</li><li>Laporkan konten yang menyesatkan</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PERAWI 1 -->
+<section>
+  <div class="eyebrow">06</div>
+  <h2 class="title" data-split>Perawi dan Gurunya (1)</h2>
+  <div class="grid">
+    <div class="card" data-card><h3>Abu Hurairah</h3><span class="tag">Sahabat · w. ±57–59 H</span><p><strong>Belajar:</strong> Madinah, Ahlus Shuffah di Masjid Nabawi</p><p><strong>Guru:</strong> Rasulullah langsung, Abu Bakar, Umar, Aisyah</p><p><em>Sahabat dengan riwayat terbanyak (±5.374 hadits)</em></p></div>
+    <div class="card" data-card><h3>Sa'id bin Al-Musayyab</h3><span class="tag">Tabi'in · w. ±94 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Umar, Utsman, Ali, Sa'd bin Abi Waqqash, dan terutama Abu Hurairah</p><p><em>Pemuka tabi'in, satu dari tujuh fuqaha Madinah</em></p></div>
+    <div class="card" data-card><h3>Abu Salamah bin Abdurrahman</h3><span class="tag">Tabi'in · w. ±94 atau 104 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Abu Hurairah, Aisyah, Ibnu Abbas, Ibnu Umar</p><p><em>Putra Abdurrahman bin Auf, tsiqah</em></p></div>
+    <div class="card" data-card><h3>Sa'd bin Ibrahim</h3><span class="tag">Tabi'in · w. ±125–127 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Abu Salamah, Anas bin Malik, dan tabi'in lain</p><p><em>Cucu Abdurrahman bin Auf, hakim Madinah, tsiqah</em></p></div>
+  </div>
+</section>
+
+<!-- 8. PERAWI 2 -->
+<section>
+  <div class="eyebrow">07</div>
+  <h2 class="title" data-split>Perawi dan Gurunya (2)</h2>
+  <div class="grid">
+    <div class="card" data-card><h3>Ibnu Syihab Az-Zuhri</h3><span class="tag">Tabi'in · w. 124 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Sa'id bin Al-Musayyab, Urwah bin Az-Zubair, Salim bin Abdullah bin Umar</p><p><em>Ulama hadits besar, pelopor penghimpunan hadits</em></p></div>
+    <div class="card" data-card><h3>Shalih bin Kaisan</h3><span class="tag">Tabi'in kecil · w. ±140-an H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Urwah bin Az-Zubair, Az-Zuhri, Nafi'</p><p><em>Guru dan ahli fiqih, tsiqah</em></p></div>
+    <div class="card" data-card><h3>Ibrahim bin Sa'd</h3><span class="tag">w. ±183–185 H</span><p><strong>Belajar:</strong> Madinah, lalu Baghdad</p><p><strong>Guru:</strong> Ayahnya (Sa'd), Az-Zuhri, Shalih bin Kaisan</p><p><em>Tsiqah, dipakai Al-Bukhari dan Muslim</em></p></div>
+    <div class="card" data-card><h3>Muhammad bin Ubaidillah</h3><span class="tag">w. ±235 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Ibrahim bin Sa'd</p><p><em>Guru Al-Bukhari, tsiqah</em></p></div>
+    <div class="card" data-card><h3>Al-Bukhari</h3><span class="tag">194–256 H</span><p><strong>Belajar:</strong> Bukhara; rihlah ke Makkah, Madinah, Basrah, Kufah, Baghdad, Mesir, Syam</p><p><strong>Guru:</strong> Muhammad bin Ubaidillah dan banyak ulama lain</p><p><em>Penyusun Al-Jami' Ash-Shahih</em></p></div>
+  </div>
+</section>
+
+<!-- 9. STATUS HADITS -->
+<section>
+  <div class="eyebrow">08</div>
+  <h2 class="title" data-split>Status Hadits</h2>
+  <div class="status">
+    <div class="card" data-card>
+      <h3 style="color:var(--lime)">SHAHIH</h3>
+      <span class="tag">Dari segi kualitas perawi</span>
+      <ul><li>Sanad bersambung sampai Nabi</li><li>Seluruh perawi tsiqah (adil dan dhabit)</li><li>Tanpa syadz dan 'illat</li><li>Juga dikeluarkan Imam Muslim: muttafaq 'alaih</li></ul>
+    </div>
+    <div class="card" data-card>
+      <h3 style="color:var(--aqua)">AHAD</h3>
+      <span class="tag">Dari segi kuantitas perawi</span>
+      <ul><li>Diriwayatkan dari Abu Hurairah, tidak mutawatir</li><li>Syahid dari Abu Bakrah dan Sa'd bin Abi Waqqash</li><li>Ahad shahih: wajib diamalkan dan menjadi hujjah</li></ul>
+    </div>
+    <div class="card" data-card>
+      <h3 style="color:var(--gold)">SELARAS</h3>
+      <span class="tag">Dari segi matan</span>
+      <ul><li>Tidak bertentangan dengan Al-Qur'an dan hadits shahih</li><li>Sejalan dengan perintah menjaga darah dan kehormatan Muslim</li><li>Nubuwwat terbukti: fitnah besar terjadi pada masa sahabat</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. TINJAUAN PERIWAYATAN -->
+<section>
+  <div class="eyebrow">09</div>
+  <h2 class="title" data-split>Tinjauan Periwayatan</h2>
+  <div class="grid">
+    <div class="card" data-card><h3>Berpusat di Madinah</h3><p>Seluruh perawi berasal dari Madinah atau lama bermukim di sana. Madinah pusat hadits sejak masa Nabi, dengan pengajaran lewat hafalan dan talaqqi (bertemu langsung dengan guru).</p></div>
+    <div class="card" data-card><h3>Dua jalur terpisah</h3><p>Kedua jalur bertemu pada Abu Hurairah, namun masing-masing punya pembawa sendiri sampai Ibrahim bin Sa'd. Ini menunjukkan kehati-hatian dalam mencatat variasi jalur.</p></div>
+    <div class="card" data-card><h3>Ketelitian perawi</h3><p>Ibrahim bin Sa'd membedakan dua gurunya dengan jelas ketika berpindah jalur (tahwil), menandakan ia menjaga ketelitian penyebutan sumber.</p></div>
+    <div class="card" data-card><h3>Penerimaan langsung</h3><p>Al-Bukhari memakai lafaz haddatsana yang menunjukkan penerimaan langsung, sehingga ketersambungan sanad terpenuhi. Hadits yang sama juga dikeluarkan Imam Muslim.</p></div>
+  </div>
+  <p class="lead" style="margin-top:28px;color:var(--aqua)">Az-Zuhri, pelopor kodifikasi hadits, ada di jalur kedua: hadits ini melewati tangan ulama kodifikasi generasi awal.</p>
+</section>
+
+<!-- 11. KODIFIKASI -->
+<section>
+  <div class="eyebrow">10</div>
+  <h2 class="title" data-split>Kodifikasi dan Penulisan</h2>
+  <div class="grid">
+    <div class="card" data-card>
+      <h3>Mengapa dikodifikasi?</h3>
+      <ul><li>Penghafal dari kalangan sahabat berangsur wafat</li><li>Wilayah Islam meluas, hadits tersebar dan bercampur</li><li>Muncul pemalsuan hadits bermotif politik dan mazhab</li><li>Ahli fiqih butuh rujukan tertulis</li></ul>
+      <p style="margin-top:16px;color:var(--aqua);font-weight:700">Umar bin Abdul Aziz memerintahkan ulama Madinah, termasuk Az-Zuhri, menghimpun hadits.</p>
+    </div>
+    <div class="card" data-card>
+      <h3>Mengapa penulisan dibatasi?</h3>
+      <ul><li>Menjaga kemurnian Al-Qur'an agar tidak tercampur</li><li>Menjaga tradisi hafalan bangsa Arab</li><li>Penulis masih sedikit dan fokus pada wahyu</li><li>Mencegah catatan pribadi yang keliru</li></ul>
+      <p style="margin-top:16px;color:var(--aqua);font-weight:700">Dilonggarkan setelah Al-Qur'an terjaga.</p>
+    </div>
+  </div>
+  <div class="card" data-card style="margin-top:20px">
+    <h3>Asbabul wurud</h3>
+    <p>Tidak ada sebab khusus yang tercatat. Hadits ini bagian dari peringatan umum Nabi tentang fitnah akhir zaman, yaitu konflik antarsesama Muslim ketika kebenaran dan kebatilan sulit dibedakan.</p>
+  </div>
+</section>
+
+<!-- 12. STUDI KASUS -->
+<section>
+  <div class="eyebrow">11</div>
+  <h2 class="title" data-split>Studi Kasus Deepfake</h2>
+  <div class="card" data-card style="margin-bottom:24px">
+    <h3>Robocall suara palsu Presiden Biden (New Hampshire, Januari 2024)</h3>
+    <p>Sekitar 9.600 telepon otomatis bersuara mirip Biden mengimbau warga tidak ikut memilih di pemilihan pendahuluan. Suara dibuat dengan kloning suara AI dan nomor penelpon dipalsukan. FCC mendenda pembuatnya US$6 juta dan Lingo Telecom US$1 juta.</p>
+  </div>
+  <div class="grid">
+    <div class="card" data-card>
+      <h3 style="color:var(--coral)">Dengan konsep sanad</h3>
+      <ul><li>Sanad dipalsukan: suara mirip dan nomor palsu</li><li>Rantai penerima tak bisa memverifikasi (seperti perawi majhul)</li><li>Matan tidak sesuai fakta</li></ul>
+    </div>
+    <div class="card" data-card>
+      <h3 style="color:var(--aqua)">Dengan konsep tabayyun</h3>
+      <ul><li>Tanya sumber pertama dan buktinya</li><li>Konfirmasi ke pihak resmi dan media kredibel</li><li>Periksa kejanggalan isi dan konteks</li><li>Tahan diri sebelum membagikan</li></ul>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:28px"><strong style="color:var(--lime)">Analogi hadits:</strong> yang langsung membagikan seperti "yang berlari", yang memverifikasi seperti "yang duduk". Kaitan ini bersifat analogi, bukan maksud langsung hadits.</p>
+</section>
+
+<!-- 13. KESIMPULAN -->
+<section>
+  <div class="eyebrow">12</div>
+  <h2 class="title" data-split>Kesimpulan dan Saran</h2>
+  <ol class="takeaway" style="counter-reset:n">
+    <li class="step" data-card><div class="num">1</div><p class="lead">Penelitian hadits mencakup kritik sanad dan matan; HR. 7081 melalui dua jalur menuju Abu Hurairah.</p></li>
+    <li class="step" data-card><div class="num">2</div><p class="lead">Mayoritas perawi berguru dan tinggal di Madinah, sanad bersambung.</p></li>
+    <li class="step" data-card><div class="num">3</div><p class="lead">Berstatus shahih dan muttafaq 'alaih, serta ahad dengan penguat dari sahabat lain.</p></li>
+    <li class="step" data-card><div class="num">4</div><p class="lead">Tanpa sebab khusus: peringatan umum Nabi tentang fitnah akhir zaman.</p></li>
+    <li class="step" data-card><div class="num">5</div><p class="lead">Pembatasan penulisan menjaga Al-Qur'an dan hafalan; kodifikasi dipelopori Az-Zuhri.</p></li>
+    <li class="step" data-card><div class="num">6</div><p class="lead">Kasus deepfake Biden menunjukkan sanad dan tabayyun tetap relevan di era AI.</p></li>
+  </ol>
+</section>
+
+<!-- 14. PENUTUP -->
+<section class="end">
+  <div class="eyebrow">Saran</div>
+  <h2 class="title" data-split>Terima Kasih</h2>
+  <div class="save-box">Periksa sumber sebelum membagikan informasi, jadikan tabayyun budaya bermedia sosial, dan rujuk langsung kitab rijal primer untuk kajian lanjutan.</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  // ===== LENIS: smooth scroll =====
+  const lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // ===== GSAP + ScrollTrigger =====
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.scrollerProxy?.call; // no-op, Lenis works with native scroll
+  lenis.on('scroll', ScrollTrigger.update);
+
+  // Progress bar
+  gsap.to('#progress', {
+    width: '100%', ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+  });
+
+  // Judul per kata saat discroll
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+    gsap.to(el.querySelectorAll('.word'), {
+      opacity: 1, y: 0, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+    });
+  });
+
+  // Card muncul saat scroll
+  document.querySelectorAll('[data-card]').forEach(el => {
+    gsap.from(el, {
+      opacity: 0, y: 40, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 90%' }
+    });
+  });
+
+  // ===== MOTION: hover pada card =====
+  // Motion (motion.dev) dimuat sebagai modul; hover juga dijaga dengan CSS agar tetap jalan tanpa library.
+  document.querySelectorAll('.card, .node, .save').forEach(el => {
+    el.addEventListener('mouseenter', () => { el.style.transform = 'translateY(-4px) scale(1.01)'; });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+
+  // Refresh setelah semua gambar/font siap
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+<script>
+  (function () {
+    document.querySelectorAll('#hadith-acts .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.parentElement.querySelector('.act-panel');
+        const open = panel.hasAttribute('hidden');
+        if (open) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+        btn.setAttribute('aria-expanded', String(open));
+        if (open && window.gsap) gsap.from(panel, { opacity: 0, y: 12, duration: 0.4, ease: 'power2.out' });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
